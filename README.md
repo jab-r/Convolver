@@ -8,6 +8,7 @@ Room correction for [AOImmersive](https://github.com/jab-r/AOImmersive): a libra
 
 Filters come from a measurement program as WAV impulse responses with a `.cfg` file that says which goes where; see [`docs/filters.md`](docs/filters.md).
 This project does not measure rooms or design filters.
+To measure yours, see [Choosing a microphone](docs/microphone.md).
 
 **Status:** the library and the tool work and are tested on Linux (x86-64).
 They have not been tried with filters exported from a real measurement program, nor built on a Mac.
@@ -52,7 +53,7 @@ So a GPU is not needed.
 src/          the library: convolver, filters, filter_cfg, samples, wav, fft
 tool/         convolve
 test/         convolver-test and bench
-docs/         the filter format, and the use in AOImmersive
+docs/         the filter format, choosing a microphone, and the use in AOImmersive
 third_party/  pocketfft, unmodified
 ```
 
