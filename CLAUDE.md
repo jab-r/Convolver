@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this repo is
 
-The room correction convolver for AOImmersive (https://github.com/jab-r/AOImmersive), whose `ravenna-tx` is to link it.
+The room correction convolver for AOImmersive (https://github.com/jab-r/AOImmersive), whose `ravenna-tx` links it.
 See `README.md`, and `docs/aoimmersive.md` for how the two fit together.
 
 ## Rules

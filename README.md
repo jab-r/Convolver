@@ -11,7 +11,7 @@ This project does not measure rooms or design filters.
 
 **Status:** the library and the tool work and are tested on Linux (x86-64).
 They have not been tried with filters exported from a real measurement program, nor built on a Mac.
-`ravenna-tx` does not use the library yet; [`docs/aoimmersive.md`](docs/aoimmersive.md) is the plan.
+`ravenna-tx` uses the library on AOImmersive's `room-correction` branch; see [`docs/aoimmersive.md`](docs/aoimmersive.md).
 
 ## Use
 
@@ -52,7 +52,7 @@ So a GPU is not needed.
 src/          the library: convolver, filters, filter_cfg, samples, wav, fft
 tool/         convolve
 test/         convolver-test and bench
-docs/         the filter format, and the plan for AOImmersive
+docs/         the filter format, and the use in AOImmersive
 third_party/  pocketfft, unmodified
 ```
 
