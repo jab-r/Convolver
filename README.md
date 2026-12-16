@@ -12,7 +12,7 @@ To measure yours, see [Choosing a microphone](docs/microphone.md).
 
 **Status:** the library and the tool work and are tested on Linux (x86-64).
 They have not been tried with filters exported from a real measurement program, nor built on a Mac.
-`ravenna-tx` uses the library on AOImmersive's `room-correction` branch; see [`docs/aoimmersive.md`](docs/aoimmersive.md).
+`ravenna-tx` uses the library to correct what it sends; see [`docs/aoimmersive.md`](docs/aoimmersive.md).
 
 ## Use
 

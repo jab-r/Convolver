@@ -5,7 +5,7 @@ ALL RIGHTS RESERVED
 # Using it in AOImmersive
 
 `ravenna-tx` links this library when the two projects are checked out side by side.
-That is on AOImmersive's `room-correction` branch; how to use it is in `docs/room-correction.md` there.
+How to use it is in AOImmersive's [`docs/room-correction.md`](https://github.com/jab-r/AOImmersive/blob/main/docs/room-correction.md).
 
 The sender uses `filter_cfg.hpp`, `filters.hpp`, `convolver.hpp` and `samples.hpp`, so a change to those has to be made in both projects.
 
