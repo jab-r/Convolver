@@ -48,6 +48,7 @@ Measure one speaker twice and check that the delays agree; some people report [u
 
 ## Exporting the filters
 
-Export one set for each sample rate you play, because filters are never resampled; see [`filters.md`](filters.md).
+Export one set for each sample rate you play.
+Without one for the rate of the music, a set for another rate is resampled, but only an exported set is exactly what the measuring program designed; see [`filters.md`](filters.md).
 The microphone's own rate does not limit this: filters from a 48 kHz measurement can be exported at 96 kHz.
 Nothing above 24 kHz was measured in that case, so leave that range uncorrected.
