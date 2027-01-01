@@ -35,7 +35,9 @@ struct filter_cfg {
  *  - a folder, for all the .cfg files in it. */
 bool cfg_list(const std::string &path, std::vector<filter_cfg> &out, std::string &err);
 
-/* The one for this sample rate and number of input channels. If several fit,
- * the first in a list file wins; in a folder that is an error, because there
- * is no order to go by. */
+/* The one for this number of input channels and this sample rate. Without
+ * one for the rate it is the one for the nearest rate above, or else for the
+ * nearest below: `out.rate_hz` says which, and filters_resample() converts
+ * what it describes. If several fit, the first in a list file wins; in a
+ * folder that is an error, because there is no order to go by. */
 bool cfg_find(const std::string &path, int rate_hz, int inputs, filter_cfg &out, std::string &err);

@@ -34,7 +34,8 @@ void usage(FILE *f)
           "\n"
           "  --filter CFG     a .cfg file, a .cfg file that lists others, a folder of\n"
           "                   them, or a WAV impulse response (see docs/filters.md).\n"
-          "                   The one for the file's sample rate and channels is used\n"
+          "                   The one for the file's channels and sample rate is used;\n"
+          "                   without one for the rate, another is resampled\n"
           "  --headroom H     auto: turn every channel down just enough that nothing\n"
           "                   can ever clip (default). A number: turn down by that many\n"
           "                   dB and count what clips\n"
@@ -154,7 +155,11 @@ int main(int argc, char **argv)
     if (info.frames == 0) die(in_path + ": empty");
     filter_cfg cfg;
     filter_matrix m;
-    if (!cfg_find(filter, info.rate_hz, info.channels, cfg, err) || !filters_load(cfg, m, err)) die(err);
+    /* Without filters for the rate of the music, those for another are
+     * resampled; a note says so. */
+    if (!cfg_find(filter, info.rate_hz, info.channels, cfg, err) || !filters_load(cfg, m, err)
+        || !filters_resample(m, info.rate_hz, err))
+        die(err);
 
     /* FF is an old way to write 7.1. Taken literally its last pair are the
      * wides, where today's files have the sides. */

@@ -286,26 +286,35 @@ bool cfg_find(const std::string &path, int rate_hz, int inputs, filter_cfg &out,
 {
     std::vector<filter_cfg> all;
     if (!cfg_list(path, all, err)) return false;
-    const std::string wanted = std::to_string(rate_hz) + " Hz with " + std::to_string(inputs)
-        + " input channels";
-    const filter_cfg *found = nullptr;
+
+    /* The rate to take: the wanted one, or else the nearest above it, or
+     * else the nearest below. */
+    int rate = 0;
     std::string have;
-    std::error_code ec;
     for (const auto &c : all) {
         have += (have.empty() ? "" : ", ") + std::to_string(c.rate_hz) + " Hz with "
             + std::to_string(c.inputs);
-        if (c.rate_hz != rate_hz || c.inputs != inputs) continue;
+        if (c.inputs != inputs) continue;
+        const bool better = rate < rate_hz ? c.rate_hz > rate : c.rate_hz >= rate_hz && c.rate_hz < rate;
+        if (better) rate = c.rate_hz;
+    }
+    if (rate == 0) {
+        err = path + ": no filter for " + std::to_string(inputs) + " input channels (there is: " + have
+            + ")";
+        return false;
+    }
+    const filter_cfg *found = nullptr;
+    std::error_code ec;
+    for (const auto &c : all) {
+        if (c.rate_hz != rate || c.inputs != inputs) continue;
         if (!found) {
             found = &c;
         } else if (fs::is_directory(path, ec)) {
             err = path + ": both " + fs::path(found->name).filename().string() + " and "
-                + fs::path(c.name).filename().string() + " are for " + wanted + "; name one of them";
+                + fs::path(c.name).filename().string() + " are for " + std::to_string(rate)
+                + " Hz with " + std::to_string(inputs) + " input channels; name one of them";
             return false;
         }
-    }
-    if (!found) {
-        err = path + ": no filter for " + wanted + " (there is: " + have + ")";
-        return false;
     }
     out = *found;
     return true;

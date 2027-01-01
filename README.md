@@ -10,8 +10,9 @@ Filters come from a measurement program as WAV impulse responses with a `.cfg` f
 This project does not measure rooms or design filters.
 To measure yours, see [Choosing a microphone](docs/microphone.md).
 
-**Status:** the library and the tool work and are tested on Linux (x86-64).
-They have not been tried with filters exported from a real measurement program, nor built on a Mac.
+**Status:** the library and the tool work and are tested on Linux (x86-64) and on a Mac (arm64).
+The resampling of filters to another sample rate has been run on the Mac and on Linux in a container (aarch64, GCC 14), not yet on x86-64.
+Nothing has been tried with filters exported from a real measurement program.
 `ravenna-tx` uses the library to correct what it sends; see [`docs/aoimmersive.md`](docs/aoimmersive.md).
 
 ## Use
@@ -28,11 +29,15 @@ build/convolve --filter room.cfg in.wav out.wav   # 24-bit, with the speaker mas
   That is safe but can be quiet; `--headroom 3` turns down by 3 dB instead, and counts clipped samples.
 - **Rounding.** The arithmetic is double precision, rounded once to 24 bits with TPDF dither.
   A channel whose filter is a unit impulse comes out bit for bit.
+- **Sample rate.** The set exported for the rate of the music is used as it is.
+  Without one, the set for the nearest rate is resampled, and that is reported; see [`docs/filters.md`](docs/filters.md).
 - **DSD** in PCM frames (DoP) is refused, because filtering would turn it into noise.
 
 ## Measured
 
 `make check`: against convolution by its definition the largest error is 5 × 10⁻¹³ of full scale, and 6 × 10⁻¹⁴ with 65,536 taps.
+
+Filters resampled between 44.1, 48, 96 and 192 kHz, and from 44,100 to 47,999 Hz: up to 85 % of the lower Nyquist frequency the response is within 0.000001 dB and 0.00001° of the exact one, and what is cut off the ends of a filter is 150 dB below it (on a Mac, arm64, 2027-01-01).
 
 `make bench`, on one core of a Xeon W-2245 (2026-12-16), 16 channels with a filter of 1.4 s each:
 
