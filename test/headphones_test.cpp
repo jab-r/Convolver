@@ -158,7 +158,7 @@ int main()
 
     /* A fixed set of filters: a click gives the same sound whenever it comes,
      * and two speakers at once give the sum of each alone. */
-    for (const std::string &filters : {"direct", "ambient", "reverberant"}) {
+    for (const std::string filters : {"direct", "ambient", "reverberant"}) {
         const auto one = headphones_make(filters, s714, 48000, err);
         const auto later = headphones_make(filters, s714, 48000, err);
         const auto other = headphones_make(filters, s714, 48000, err);
