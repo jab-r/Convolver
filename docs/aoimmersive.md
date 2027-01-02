@@ -31,10 +31,12 @@ It looks for `src/headphones.hpp` when it is built, and refuses a Convolver from
   A speaker that it has no place for is refused.
 - **Blocks.** 1024 frames at 44.1 and 48 kHz and twice as many for each doubling of the rate, 21 to 23 ms, which is the delay it adds to live sound.
 - **Where it runs.** As the correction: in the thread that reads ahead.
-- **Building.** The library needs only the renderer's headers (`OAR=DIR`, by default `../oar`).
+- **Building.** The renderer is the submodule `third_party/oar` here, and the sender's builds look for it there (`OAR=DIR` for another checkout of it, `OAR=` for none).
+  The library needs only the renderer's headers.
   A program that renders is linked with the renderer's own libraries as well, some sixty of them.
   `make renderer OAR=DIR OAR_DIR=WHERE` builds them into `WHERE`, and the sender's builds ask for that, so that how the renderer is built is written down once, here.
   On the Mac the sender's build compiles this library's sources itself and only asks for the renderer.
+  The renderer's build remembers where its sources were, so `make renderer` sets a `WHERE` up anew when they are somewhere else: the first build after the renderer became a submodule builds it once more.
 
 ## Not done
 
