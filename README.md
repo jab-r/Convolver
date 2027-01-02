@@ -97,7 +97,7 @@ make OAR= check           # without it
 The library itself needs only the renderer's headers.
 A program that renders is linked with the renderer's own build, which `make renderer` runs (`OAR_DIR=` says where it goes); that needs cmake 3.28 or later, a compiler for C++20 and, the first time, the network.
 `convolve` does not render for headphones; the sender does.
-The renderer has its own licence and a patent licence beside it (`LICENSE` and `PATENTS` in its folder).
+The renderer's licence allows it to be linked into a GPL program; see [Licence](#licence).
 
 ## Measured
 
@@ -148,4 +148,8 @@ third_party/  pocketfft, unmodified
 
 GPL-3.0, the same as AOImmersive.
 pocketfft is BSD-licensed.
-The Open Audio Renderer is not part of this project and has a licence of its own.
+The Open Audio Renderer is under the BSD 3-Clause Clear License, which allows it to be part of a GPL program: the Free Software Foundation lists that licence as compatible with version 3 of the GPL.
+A program that contains it keeps the renderer's copyright notice and disclaimer beside it (`LICENSE` in its folder).
+That licence grants no patent rights of itself; those come from the Alliance's patent licence beside it (`PATENTS`), which is royalty-free and has conditions of its own.
+What the renderer's build fetches and links in has licences of its own: Abseil the Apache License 2.0 and Eigen mostly the MPL 2.0, both on that list as compatible with version 3 of the GPL, and PFFFT a BSD-style licence.
+The renderer is built from its own checkout; no copy of it is in this repository.
