@@ -15,7 +15,7 @@ It is a library that AOImmersive's sender links, and `convolve`, a command-line 
 | Rendering for headphones | two ears | the [Open Audio Renderer](https://github.com/AOMediaCodec/oar), which this library sets up and hands on |
 
 A room has one or the other, since headphones have no room to correct.
-Both are optional to the sender, which is built with what is checked out beside it, and an album that needs neither is sent bit for bit.
+Both are optional to the sender, which is built with what it finds, and an album that needs neither is sent bit for bit.
 
 **Status:** room correction and the tool work and are tested on Linux (x86-64) and on a Mac (arm64), the resampling of filters to another sample rate included.
 Nothing has been tried with filters exported from a real measurement program.
@@ -85,19 +85,21 @@ build/convolve --filter room.cfg in.wav out.wav   # 24-bit, with the speaker mas
   Without one, the set for the nearest rate is resampled, and that is reported; see [`docs/filters.md`](docs/filters.md).
 - **DSD** in PCM frames (DoP) is refused, because filtering would turn it into noise.
 
-The rendering for headphones is built in where the renderer is checked out beside this project:
+The renderer is a submodule of this repository, `third_party/oar`, at the commit that the figures here were made with.
+The rendering for headphones is built in once it has been fetched:
 
 ```sh
-git clone https://github.com/AOMediaCodec/oar ../oar
+git submodule update --init third_party/oar
 make check                # builds the renderer too, into build/oar, and tests with it
-make OAR=/some/where      # or elsewhere
+make OAR=/some/where      # another checkout of the renderer
 make OAR= check           # without it
 ```
 
+Where the submodule has not been fetched, everything is built without the renderer, and says so.
 The library itself needs only the renderer's headers.
 A program that renders is linked with the renderer's own build, which `make renderer` runs (`OAR_DIR=` says where it goes); that needs cmake 3.28 or later, a compiler for C++20 and, the first time, the network.
 `convolve` does not render for headphones; the sender does.
-The renderer has its own licence and a patent licence beside it (`LICENSE` and `PATENTS` in its folder).
+The renderer's licence allows it to be linked into a GPL program; see [Licence](#licence).
 
 ## Measured
 
@@ -141,11 +143,15 @@ src/          the library: convolver, filters, filter_cfg, samples, wav, fft; he
 tool/         convolve
 test/         convolver-test, headphones-test and bench
 docs/         the filter format, choosing a microphone, and the use in AOImmersive
-third_party/  pocketfft, unmodified
+third_party/  pocketfft, unmodified; oar, the Open Audio Renderer, a submodule
 ```
 
 ## Licence
 
 GPL-3.0, the same as AOImmersive.
 pocketfft is BSD-licensed.
-The Open Audio Renderer is not part of this project and has a licence of its own.
+The Open Audio Renderer is under the BSD 3-Clause Clear License, which allows it to be part of a GPL program: the Free Software Foundation lists that licence as compatible with version 3 of the GPL.
+A program that contains it keeps the renderer's copyright notice and disclaimer beside it (`LICENSE` in its folder).
+That licence grants no patent rights of itself; those come from the Alliance's patent licence beside it (`PATENTS`), which is royalty-free and has conditions of its own.
+What the renderer's build fetches and links in has licences of its own: Abseil the Apache License 2.0 and Eigen mostly the MPL 2.0, both on that list as compatible with version 3 of the GPL, and PFFFT a BSD-style licence.
+The renderer is here as a submodule, unmodified: this repository records which commit of it is used, and its files come from its own repository.
